@@ -27,4 +27,13 @@ class ReportPrinterTest {
     void unknownFormat() {
         assertThrows(IllegalArgumentException.class, () -> new ReportPrinter().print(stations, "pdf"));
     }
+
+    @Test
+    void jsonFormatProducesArrayOfObjects() {
+        List<Station> stations = List.of(
+                new Station("Речица", StationType.PASSENGER, 8)
+        );
+        String json = new ReportPrinter().print(stations, "json");
+        assertEquals("[{\"name\":\"Речица\",\"type\":\"PASSENGER\",\"tracks\":8}]", json);
+    }
 }
