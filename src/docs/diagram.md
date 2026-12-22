@@ -1,6 +1,3 @@
-# Диаграмма классов — вариант 3 (Singleton, Strategy)
-
-```mermaid
 classDiagram
     class Config {
         -static Config instance
@@ -32,13 +29,11 @@ classDiagram
         +print(List~Station~, String) String
     }
 
-    ReportFormat <|.. TextFormat : Реализация
-    ReportFormat <|.. CsvFormat : Реализация
-    ReportFormat <|.. HtmlFormat : Реализация
-    ReportFormat <|.. JsonFormat : Реализация
-    ReportPrinter o--> ReportFormat : Стратегия
-    Config ..> Config : Singleton (getInstance)
-```
+    ReportFormat <|.. TextFormat : "Реализация"
+    ReportFormat <|.. CsvFormat : "Реализация"
+    ReportFormat <|.. HtmlFormat : "Реализация"
+    ReportFormat <|.. JsonFormat : "Реализация"
+    ReportPrinter o--> ReportFormat : "Стратегия"
 
 **Роли:**
 - `Config` — «Одиночка» (Singleton): закрытый конструктор, статический `getInstance()`.
